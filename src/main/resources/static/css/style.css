@@ -1,0 +1,128 @@
+/* src/main/resources/static/css/style.css */
+
+/* --- Cấu hình chung --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Font hiện đại, dễ đọc */
+    margin: 30px;
+    padding: 0;
+    background-color: #f4f7f6; /* Màu nền nhẹ nhàng */
+    color: #333;
+}
+
+.container {
+    max-width: 1100px; /* Tăng chiều rộng tối đa */
+    margin: 30px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px; /* Góc bo tròn mềm mại */
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1); /* Bóng đổ nổi bật */
+}
+
+/* --- Tiêu đề --- */
+h2 {
+    color: #0056b3; /* Màu xanh thương hiệu */
+    border-bottom: 3px solid #0056b3;
+    padding-bottom: 12px;
+    margin-bottom: 25px;
+    font-size: 24px;
+}
+
+h3 {
+    color: #333;
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+/* --- Form Container (Thêm/Sửa) --- */
+.form-container {
+    margin-bottom: 40px;
+    padding: 25px;
+    border: 1px solid #0056b3;
+    border-radius: 8px;
+    background-color: #e6f2ff; /* Màu nền form nhẹ */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* --- Form Elements --- */
+form label {
+    display: inline-block;
+    min-width: 120px;
+    font-weight: bold;
+    margin-right: 15px;
+}
+
+input[type="text"],
+input[type="number"] {
+    padding: 10px;
+    margin-right: 20px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 250px;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+/* --- Nút bấm --- */
+button[type="submit"] {
+    background-color: #28a745; /* Màu xanh lá cây cho hành động chính */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+button[type="submit"]:hover {
+    background-color: #218838;
+}
+
+/* --- Bảng Dữ liệu --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 15px;
+    text-align: left;
+}
+
+th {
+    background-color: #d1e2f7; /* Màu nền cho Header bảng */
+    color: #0056b3;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+tr:nth-child(even) {
+    background-color: #f9f9f9; /* Màu xen kẽ cho hàng */
+}
+
+tr:hover {
+    background-color: #e3f2fd; /* Hiệu ứng hover nhẹ */
+}
+
+/* --- Link Hành động --- */
+.edit-link {
+    color: #007bff;
+    text-decoration: none;
+    margin-left: 5px;
+    font-weight: 500;
+}
+
+.edit-link:hover {
+    text-decoration: underline;
+    color: #0056b3;
+}

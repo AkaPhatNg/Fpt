@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Management - FPT</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 30px; background-color: #f4f7f6; }
+        .container { max-width: 1000px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h2 { color: #0056b3; border-bottom: 2px solid #0056b3; padding-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #e9ecef; color: #333; }
+        .form-container { margin-bottom: 30px; padding: 20px; border: 1px solid #0056b3; border-radius: 5px; background-color: #e6f2ff; }
+        input[type="text"], input[type="number"] { padding: 8px; margin-right: 10px; border: 1px solid #ccc; border-radius: 4px; }
+        button { background-color: #28a745; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background-color: #218838; }
+        .edit-link { color: #007bff; text-decoration: none; margin-left: 5px; }
+        .edit-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Quản lý Nhân viên FPT</h2>
+
+    <div class="form-container">
+        <h3 th:text="${employee.id == null || employee.id == 0 ? 'Thêm Nhân viên Mới' : 'Cập nhật Nhân viên'}">Thêm Nhân viên Mới</h3>
+
+        <form action="#" th:action="@{/saveEmployee}" th:object="${employee}" method="POST">
+            <input type="hidden" th:field="*{id}" />
+
+            <label>Tên Nhân viên:</label>
+            <input type="text" th:field="*{name}" placeholder="Tên" required />
+
+            <label>Mức Lương:</label>
+            <input type="number" th:field="*{salary}" placeholder="Lương" required />
+
+            <button type="submit">Lưu Dữ liệu</button>
+        </form>
+    </div>
+
+    <h3>Danh sách Hiện tại</h3>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Tên</th>
+            <th>Lương</th>
+            <th>Hành động</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="emp : ${listEmployees}">
+            <td th:text="${emp.id}">1</td>
+            <td th:text="${emp.name}">Tên NV</td>
+            <td th:text="${#numbers.formatDecimal(emp.salary, 0, 'COMMA', 0, 'POINT')}">50,000,000</td>
+            <td>
+                <a th:href="@{/showFormForUpdate/{id}(id=${emp.id})}" class="edit-link">Sửa</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
