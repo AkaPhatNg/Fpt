@@ -1,128 +1,181 @@
-/* src/main/resources/static/css/style.css */
+/* src/main/resources/static/css/style.css - VIP Edition */
+
+/* --- Biến CSS --- */
+:root {
+    --primary-color: #007bff; /* Xanh dương chủ đạo */
+    --success-color: #28a745; /* Xanh lá cây */
+    --hover-color: #0056b3;
+    --border-color: #e9ecef;
+    --background-light: #f4f7f6;
+    --font-family: 'Segoe UI', Roboto, "Helvetica Neue", Arial, sans-serif;
+    --shadow-heavy: 0 10px 30px rgba(0, 0, 0, 0.15);
+    --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
 
 /* --- Cấu hình chung --- */
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Font hiện đại, dễ đọc */
-    margin: 30px;
+    font-family: var(--font-family);
+    margin: 0;
     padding: 0;
-    background-color: #f4f7f6; /* Màu nền nhẹ nhàng */
-    color: #333;
+    background-color: var(--background-light);
+    color: #343a40;
+    line-height: 1.6;
 }
 
 .container {
-    max-width: 1100px; /* Tăng chiều rộng tối đa */
-    margin: 30px auto;
+    max-width: 1200px;
+    margin: 40px auto;
     background: white;
     padding: 30px;
-    border-radius: 10px; /* Góc bo tròn mềm mại */
-    box-shadow: 0 6px 12px rgba(0,0,0,0.1); /* Bóng đổ nổi bật */
+    border-radius: 12px;
+    box-shadow: var(--shadow-heavy); /* Bóng đổ nổi bật */
 }
 
-/* --- Tiêu đề --- */
+/* --- Tiêu đề và Phân cấp --- */
 h2 {
-    color: #0056b3; /* Màu xanh thương hiệu */
-    border-bottom: 3px solid #0056b3;
-    padding-bottom: 12px;
-    margin-bottom: 25px;
-    font-size: 24px;
+    color: var(--primary-color);
+    border-bottom: 3px solid var(--primary-color); /* Đường viền nổi bật */
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.badge {
+    background-color: #ffc107; /* Màu vàng Gold */
+    color: #343a40;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: bold;
+    margin-left: 10px;
 }
 
 h3 {
-    color: #333;
+    color: #495057;
     margin-top: 0;
-    margin-bottom: 15px;
-    font-size: 18px;
+    margin-bottom: 25px;
+    font-size: 22px;
+    font-weight: 500;
+    padding-left: 10px;
+    border-left: 5px solid var(--primary-color);
 }
 
 /* --- Form Container (Thêm/Sửa) --- */
 .form-container {
     margin-bottom: 40px;
-    padding: 25px;
-    border: 1px solid #0056b3;
-    border-radius: 8px;
-    background-color: #e6f2ff; /* Màu nền form nhẹ */
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    padding: 30px;
+    border-radius: 10px;
+    background-color: #ffffff;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); /* Bóng đổ nhẹ nhàng hơn */
+    border: 1px solid var(--border-color);
 }
 
-/* --- Form Elements --- */
-form label {
-    display: inline-block;
-    min-width: 120px;
-    font-weight: bold;
-    margin-right: 15px;
+.employee-form {
+    display: flex;
+    gap: 30px; /* Khoảng cách giữa các form group */
+    align-items: flex-end;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #343a40;
 }
 
 input[type="text"],
 input[type="number"] {
-    padding: 10px;
-    margin-right: 20px;
-    margin-bottom: 15px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+    padding: 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
     width: 250px;
     box-sizing: border-box;
-    transition: border-color 0.3s;
+    transition: all 0.3s;
 }
 
 input[type="text"]:focus,
 input[type="number"]:focus {
-    border-color: #007bff;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
     outline: none;
+    background-color: #fff;
 }
 
-/* --- Nút bấm --- */
-button[type="submit"] {
-    background-color: #28a745; /* Màu xanh lá cây cho hành động chính */
-    color: white;
-    padding: 10px 20px;
+/* --- Nút bấm (Button) --- */
+.btn {
+    padding: 12px 28px;
     border: none;
-    border-radius: 5px;
+    border-radius: 6px;
     cursor: pointer;
     font-size: 16px;
-    transition: background-color 0.3s;
+    font-weight: 600;
+    transition: all 0.3s;
 }
 
-button[type="submit"]:hover {
-    background-color: #218838;
+.btn-primary {
+    background-color: var(--success-color);
+    color: white;
+    box-shadow: 0 4px 6px rgba(40, 167, 69, 0.3);
 }
 
-/* --- Bảng Dữ liệu --- */
+.btn-primary:hover {
+    background-color: #1e7e34;
+    transform: translateY(-2px);
+}
+
+/* --- Bảng Dữ liệu (Table) --- */
+.table-responsive {
+    overflow-x: auto;
+}
+
 table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 25px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+    overflow: hidden;
 }
 
 th, td {
-    border: 1px solid #ddd;
-    padding: 15px;
+    padding: 16px;
     text-align: left;
+    border-bottom: 1px solid var(--border-color);
 }
 
 th {
-    background-color: #d1e2f7; /* Màu nền cho Header bảng */
-    color: #0056b3;
-    font-weight: bold;
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 700;
     text-transform: uppercase;
+    font-size: 14px;
 }
 
 tr:nth-child(even) {
-    background-color: #f9f9f9; /* Màu xen kẽ cho hàng */
+    background-color: #f7f9fb;
 }
 
 tr:hover {
-    background-color: #e3f2fd; /* Hiệu ứng hover nhẹ */
+    background-color: #e9f5fe;
+    transition: background-color 0.2s;
 }
 
 /* --- Link Hành động --- */
-.edit-link {
-    color: #007bff;
-    text-decoration: none;
-    margin-left: 5px;
+.btn-action {
+    background-color: #ffc107; /* Màu vàng */
+    color: #343a40;
+    padding: 8px 15px;
+    text-decoration: none; /* Vì là thẻ <a> nên cần bỏ gạch chân */
+    display: inline-block;
+    font-size: 14px;
     font-weight: 500;
 }
 
-.edit-link:hover {
-    text-decoration: underline;
-    color: #0056b3;
+.btn-action:hover {
+    background-color: #e0a800;
+    color: white;
 }
